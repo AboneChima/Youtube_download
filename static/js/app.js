@@ -27,6 +27,9 @@ class VideoDownloader {
         this.downloadAnotherBtn = document.getElementById('downloadAnotherBtn');
         this.saveFileBtn = document.getElementById('saveFileBtn');
         
+        // Header buttons
+        this.installBtn = document.getElementById('installBtn');
+        
         // Video info elements
         this.videoThumbnail = document.getElementById('videoThumbnail');
         this.thumbnailImg = document.getElementById('thumbnailImg');
@@ -90,6 +93,49 @@ class VideoDownloader {
                 e.preventDefault();
                 this.getVideoInfo();
             }
+        });
+        
+        // PWA Installation
+        this.setupPWAInstall();
+    }
+    
+    setupPWAInstall() {
+        let deferredPrompt;
+        
+        // Listen for the beforeinstallprompt event
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            // Show the install button
+            this.installBtn.classList.remove('hidden');
+        });
+        
+        // Handle install button click
+        this.installBtn.addEventListener('click', async () => {
+            if (!deferredPrompt) {
+                this.showToast('App is already installed or not installable');
+                return;
+            }
+            
+            // Show the install prompt
+            deferredPrompt.prompt();
+            
+            // Wait for the user to respond
+            const { outcome } = await deferredPrompt.userChoice;
+            
+            if (outcome === 'accepted') {
+                this.showToast('App installed successfully!');
+            }
+            
+            // Clear the deferred prompt
+            deferredPrompt = null;
+            this.installBtn.classList.add('hidden');
+        });
+        
+        // Hide button if already installed
+        window.addEventListener('appinstalled', () => {
+            this.installBtn.classList.add('hidden');
+            this.showToast('App installed successfully!');
         });
     }
     
