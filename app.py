@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """
 Universal Video Downloader - Flask Backend
-Supports YouTube, TikTok, Instagram, Snapchat, and more
+Supports YouTube, TikTok, Instagram, Snapchat, and 1000+ platforms
+Version: 1.0.1
 """
 
 import os
