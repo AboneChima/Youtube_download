@@ -102,18 +102,26 @@ class VideoDownloader {
     setupPWAInstall() {
         let deferredPrompt;
         
+        // Show button by default
+        this.installBtn.classList.remove('hidden');
+        
         // Listen for the beforeinstallprompt event
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            // Show the install button
+            // Keep the install button visible
             this.installBtn.classList.remove('hidden');
         });
         
         // Handle install button click
         this.installBtn.addEventListener('click', async () => {
             if (!deferredPrompt) {
-                this.showToast('App is already installed or not installable');
+                // If PWA not installable, show helpful message
+                if (window.matchMedia('(display-mode: standalone)').matches) {
+                    this.showToast('App is already installed');
+                } else {
+                    this.showToast('Install this app: Use browser menu → Install App');
+                }
                 return;
             }
             
@@ -125,11 +133,11 @@ class VideoDownloader {
             
             if (outcome === 'accepted') {
                 this.showToast('App installed successfully!');
+                this.installBtn.classList.add('hidden');
             }
             
             // Clear the deferred prompt
             deferredPrompt = null;
-            this.installBtn.classList.add('hidden');
         });
         
         // Hide button if already installed
@@ -137,6 +145,11 @@ class VideoDownloader {
             this.installBtn.classList.add('hidden');
             this.showToast('App installed successfully!');
         });
+        
+        // Check if already in standalone mode (installed)
+        if (window.matchMedia('(display-mode: standalone)').matches) {
+            this.installBtn.classList.add('hidden');
+        }
     }
     
     async pasteFromClipboard() {
