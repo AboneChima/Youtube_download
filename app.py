@@ -259,6 +259,11 @@ def index():
     """Serve the main page"""
     return render_template('index.html')
 
+@app.route('/snapchat')
+def snapchat():
+    """Serve the Snapchat download page"""
+    return render_template('snapchat.html')
+
 @app.route('/api/info', methods=['POST'])
 def get_info():
     """Get video information"""

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <title>Snapchat Downloader - Oracle Download</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <a href="/" class="back-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                </a>
+                <div class="logo">
+                    <span>Snapchat Downloader</span>
+                </div>
+                <div style="width: 40px;"></div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Section -->
+            <div class="welcome-section" id="welcomeSection">
+                <div class="platform-header">
+                    <i class="fa-brands fa-snapchat" style="font-size: 48px; color: #000;"></i>
+                </div>
+                <h1 class="title">Download Snapchat</h1>
+                <p class="subtitle">Stories, Spotlights & Public Content</p>
+                
+                <!-- Tab Selection -->
+                <div class="tab-selector">
+                    <button class="tab-btn active" data-tab="spotlight">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        Spotlight
+                    </button>
+                    <button class="tab-btn" data-tab="story">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        Story Link
+                    </button>
+                    <button class="tab-btn" data-tab="username">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Username
+                    </button>
+                </div>
+
+                <!-- Spotlight Tab -->
+                <div class="tab-content active" id="spotlight-tab">
+                    <div class="input-container">
+                        <input 
+                            type="url" 
+                            id="spotlightInput" 
+                            class="url-input" 
+                            placeholder="Paste Spotlight video link"
+                            autocomplete="off"
+                        >
+                        <button class="paste-btn" id="spotlightPasteBtn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M8 3H4C3.44772 3 3 3.44772 3 4V16C3 16.5523 3.44772 17 4 17H12C12.5523 17 13 16.5523 13 16V12M8 3H12C12.5523 3 13 3.44772 13 4V8M8 3V8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="helper-text">Example: https://www.snapchat.com/spotlight/W7_...</p>
+                </div>
+
+                <!-- Story Link Tab -->
+                <div class="tab-content" id="story-tab">
+                    <div class="input-container">
+                        <input 
+                            type="url" 
+                            id="storyInput" 
+                            class="url-input" 
+                            placeholder="Paste story share link"
+                            autocomplete="off"
+                        >
+                        <button class="paste-btn" id="storyPasteBtn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M8 3H4C3.44772 3 3 3.44772 3 4V16C3 16.5523 3.44772 17 4 17H12C12.5523 17 13 16.5523 13 16V12M8 3H12C12.5523 3 13 3.44772 13 4V8M8 3V8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="helper-text">Example: https://story.snapchat.com/s/...</p>
+                </div>
+
+                <!-- Username Tab -->
+                <div class="tab-content" id="username-tab">
+                    <div class="input-container">
+                        <input 
+                            type="text" 
+                            id="usernameInput" 
+                            class="url-input" 
+                            placeholder="Enter Snapchat username"
+                            autocomplete="off"
+                        >
+                        <span class="at-symbol">@</span>
+                    </div>
+                    <p class="helper-text">Only public accounts work. Stories expire in 24hrs.</p>
+                </div>
+                
+                <button class="primary-btn" id="getSnapBtn" type="button">
+                    <span class="btn-text">Continue</span>
+                    <span class="btn-loader"></span>
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="video-info-section hidden" id="resultsSection">
+                <div id="resultsContainer"></div>
+                
+                <button class="secondary-btn" id="tryAnotherSnapBtn" type="button">Try Another</button>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="footer-credits">Oracle Download</p>
+                <p class="footer-copyright">© 2024 All rights reserved</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="/static/js/snapchat.js"></script>
+</body>
+</html>
