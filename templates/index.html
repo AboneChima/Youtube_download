@@ -3,17 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#007AFF">
+    <meta name="theme-color" content="#000000">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Oracle Download">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>Oracle Download - Universal Video Downloader</title>
+    <title>Oracle Download</title>
     <link rel="manifest" href="/manifest.json">
     <link rel="stylesheet" href="/static/css/style.css">
     <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/static/icons/icon-512.png">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
     <div class="app-container">
@@ -24,7 +26,7 @@
                     <span>Oracle Download</span>
                 </div>
                 <button class="install-btn hidden" id="installBtn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                         <polyline points="7 10 12 15 17 10"></polyline>
                         <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -39,7 +41,7 @@
             <!-- Welcome Section -->
             <div class="welcome-section" id="welcomeSection">
                 <h1 class="title">Download Videos</h1>
-                <p class="subtitle">From YouTube, TikTok, Instagram, and 1000+ platforms</p>
+                <p class="subtitle">Save videos from any platform</p>
                 
                 <!-- URL Input -->
                 <div class="input-container">
@@ -47,7 +49,7 @@
                         type="url" 
                         id="urlInput" 
                         class="url-input" 
-                        placeholder="Paste video link here..."
+                        placeholder="Paste video link"
                         autocomplete="off"
                     >
                     <button class="paste-btn" id="pasteBtn">
@@ -170,9 +172,7 @@
                     </div>
                     <div class="platform-item" data-platform="snapchat">
                         <span class="platform-icon">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12.166 3c.796 0 3.495.223 4.769 3.073.426.959.324 2.589.24 3.898l-.002.047c-.011.146-.018.278-.024.411.176.055.283.09.336.114.317.142.469.2.622.2.07 0 .159-.01.267-.029.388-.072.607-.145.832-.217.072-.024.145-.048.217-.072.509-.169.98-.313 1.446-.313.29 0 .531.072.748.217.482.338.724.941.724 1.809 0 .41-.048.796-.169 1.183-.217.651-.651 1.158-1.231 1.471-.169.096-.338.169-.507.217.024.121.048.241.048.362 0 .289-.096.531-.265.748-.217.265-.555.434-.941.482-.096.024-.217.024-.313.024-.289 0-.555-.048-.796-.145l-.072-.024a7.794 7.794 0 0 0-.675-.241 2.555 2.555 0 0 0-.699-.121c-.145 0-.289.024-.434.048-.217.048-.41.121-.627.241-.362.193-.699.338-1.014.459-.386.145-.796.217-1.231.217s-.845-.072-1.231-.217a7.908 7.908 0 0 1-1.014-.459 2.158 2.158 0 0 0-.627-.241 1.665 1.665 0 0 0-.434-.048c-.241 0-.482.048-.699.121-.241.072-.459.145-.675.241l-.072.024c-.241.096-.507.145-.796.145-.096 0-.217 0-.313-.024-.386-.048-.724-.217-.941-.482a1.055 1.055 0 0 1-.265-.748c0-.121.024-.241.048-.362-.169-.048-.338-.121-.507-.217-.58-.313-1.014-.82-1.231-1.471-.121-.386-.169-.773-.169-1.183 0-.868.241-1.471.724-1.809.217-.145.459-.217.748-.217.465 0 .937.145 1.446.313.072.024.145.048.217.072.225.072.444.145.832.217.108.019.196.029.267.029.153 0 .305-.058.622-.2.053-.025.16-.059.336-.114-.007-.133-.015-.265-.024-.411l-.002-.047c-.084-1.309-.186-2.939.24-3.898C8.671 3.223 11.37 3 12.166 3z"/>
-                            </svg>
+                            <i class="fa-brands fa-snapchat"></i>
                         </span>
                         Snapchat
                     </div>
