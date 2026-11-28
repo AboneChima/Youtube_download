@@ -1,0 +1,1190 @@
+/* iOS-inspired Clean Design - Minimal & Professional */
+:root {
+    /* Monochromatic Professional Palette */
+    --primary-color: #000000;
+    --primary-hover: #1a1a1a;
+    --secondary-color: #666666;
+    --success-color: #34C759;
+    --error-color: #FF3B30;
+    --warning-color: #FF9500;
+    --bg-color: #FFFFFF;
+    --bg-secondary: #F5F5F7;
+    --card-bg: #FFFFFF;
+    --text-primary: #000000;
+    --text-secondary: #666666;
+    --border-color: #E5E5E7;
+    
+    /* Elevation & Depth */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.16);
+    
+    /* Motion & Timing */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
+    --spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --duration-instant: 100ms;
+    --duration-fast: 200ms;
+    --duration-normal: 300ms;
+    --duration-slow: 450ms;
+    
+    /* Spacing (8pt grid system) */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    
+    /* Typography Scale */
+    --font-system: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+    --font-mono: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling with momentum (iOS feel) */
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    font-family: var(--font-system);
+    background: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Selection styling */
+::selection {
+    background: rgba(0, 122, 255, 0.2);
+    color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+    transition: background var(--duration-fast) ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--space-2xl) var(--space-lg);
+}
+
+/* Welcome Section - Minimal hero */
+.welcome-section {
+    text-align: center;
+    animation: fadeInUp var(--duration-slow) var(--ease-out-expo);
+    padding: var(--space-xl) 0 var(--space-2xl);
+}
+
+.title {
+    font-size: clamp(32px, 8vw, 44px);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    color: var(--text-primary);
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: 17px;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2xl);
+    font-weight: 400;
+    line-height: 1.5;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Header - Clean minimal design */
+.header {
+    background: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    transition: all var(--duration-normal) var(--ease-out-expo);
+}
+
+.header-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+}
+
+.logo svg {
+    display: none;
+}
+
+.creator-badge {
+    display: none;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+/* Welcome Section - Enhanced hero */
+.welcome-section {
+    text-align: center;
+    animation: fadeInUp var(--duration-slow) var(--ease-out-expo);
+    padding: var(--space-2xl) 0;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, rgba(0, 122, 255, 0.1) 0%, rgba(90, 200, 250, 0.1) 100%);
+    border: 1.5px solid rgba(0, 122, 255, 0.3);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-lg);
+    animation: fadeInUp var(--duration-slow) var(--ease-out-expo) 0.1s backwards;
+}
+
+.title {
+    font-size: clamp(32px, 9vw, 48px);
+    font-weight: 800;
+    margin-bottom: var(--space-md);
+    color: var(--text-primary);
+    letter-spacing: -2px;
+    line-height: 1.1;
+    animation: fadeInUp var(--duration-slow) var(--ease-out-expo) 0.2s backwards;
+}
+
+.subtitle {
+    font-size: 17px;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xl);
+    font-weight: 400;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeInUp var(--duration-slow) var(--ease-out-expo) 0.3s backwards;
+}
+
+/* Input Container - Enhanced with focus states */
+.input-container {
+    position: relative;
+    margin-bottom: var(--space-md);
+}
+
+.url-input {
+    width: 100%;
+    padding: var(--space-md) 56px var(--space-md) var(--space-lg);
+    font-size: 17px;
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--card-bg);
+    transition: all var(--duration-normal) var(--ease-out-expo);
+    outline: none;
+    font-family: var(--font-system);
+    color: var(--text-primary);
+}
+
+.url-input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.url-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1), var(--shadow);
+    transform: translateY(-1px);
+}
+
+.paste-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--bg-color);
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    color: var(--primary-color);
+    transition: all var(--duration-fast) var(--ease-out-expo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.paste-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-50%) scale(1.05);
+}
+
+.paste-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+/* Buttons - Clean modern design with perfect loading */
+.primary-btn,
+.download-btn {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer !important;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    position: relative;
+    overflow: visible;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Force clickable state */
+.download-btn {
+    pointer-events: auto !important;
+}
+
+.download-btn:not(.loading) {
+    cursor: pointer !important;
+}
+
+.primary-btn:hover:not(.loading),
+.download-btn:hover:not(.loading) {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.primary-btn:active:not(.loading),
+.download-btn:active:not(.loading) {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.primary-btn.loading,
+.download-btn.loading {
+    pointer-events: none;
+    background: var(--primary-hover);
+    cursor: wait !important;
+}
+
+.primary-btn .btn-text,
+.download-btn .btn-text {
+    transition: opacity 0.15s ease;
+    display: inline-block;
+}
+
+.primary-btn.loading .btn-text,
+.download-btn.loading .btn-text {
+    opacity: 0;
+    position: absolute;
+}
+
+.btn-loader {
+    display: none;
+    width: 20px;
+    height: 20px;
+    position: relative;
+}
+
+.primary-btn.loading .btn-loader,
+.download-btn.loading .btn-loader {
+    display: block;
+    position: relative;
+}
+
+/* Modern spinner */
+.btn-loader::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spinner 0.7s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+@keyframes spinner {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.secondary-btn {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: var(--space-md);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.secondary-btn:hover {
+    background: var(--border-color);
+    transform: translateY(-1px);
+}
+
+.secondary-btn:active {
+    transform: translateY(0);
+}
+
+/* Video Info Section - Enhanced with motion principles */
+.video-info-section {
+    animation: slideUp var(--duration-slow) var(--ease-out-expo);
+}
+
+.video-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: var(--space-lg);
+    box-shadow: var(--shadow);
+    transition: all var(--duration-normal) var(--ease-out-expo);
+    will-change: transform, box-shadow;
+}
+
+.video-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-xl);
+}
+
+.video-thumbnail {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+}
+
+.video-thumbnail img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.video-card:hover .video-thumbnail img {
+    transform: scale(1.05);
+}
+
+.platform-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    animation: fadeInUp var(--duration-normal) var(--ease-out-expo) 0.2s backwards;
+}
+
+.video-details {
+    padding: var(--space-lg);
+}
+
+.video-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+}
+
+.video-meta {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.meta-item {
+    font-size: 15px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Quality Options - Clean minimal design */
+.options-container {
+    margin-bottom: var(--space-lg);
+}
+
+.option-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-md);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.quality-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: var(--space-sm);
+}
+
+.quality-btn {
+    padding: 14px var(--space-md);
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all var(--duration-fast) ease;
+    text-align: center;
+}
+
+.quality-btn:hover {
+    border-color: var(--text-primary);
+    background: var(--bg-secondary);
+}
+
+.quality-btn:active {
+    transform: scale(0.96);
+}
+
+.quality-btn.selected {
+    border-color: var(--text-primary);
+    background: var(--text-primary);
+    color: white;
+}
+
+.download-btn {
+    margin-bottom: var(--space-md);
+    cursor: pointer !important;
+    pointer-events: auto !important;
+}
+
+.download-btn:not(.loading) {
+    cursor: pointer;
+}
+
+/* Progress Section - Modern clean design */
+.progress-section {
+    animation: fadeInUp var(--duration-slow) var(--ease-out-expo);
+}
+
+.progress-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: var(--space-2xl);
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.progress-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-lg);
+}
+
+/* Clean spinner */
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--border-color);
+    border-radius: 50%;
+    border-top-color: var(--text-primary);
+    animation: spinner 1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.progress-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: var(--space-lg);
+    color: var(--text-primary);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: var(--bg-secondary);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: var(--space-md);
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--text-primary);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.progress-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Complete Section - Celebration animations */
+.complete-section {
+    animation: fadeInUp var(--duration-slow) var(--ease-out-expo);
+}
+
+.complete-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: var(--space-xl);
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.complete-card::before {
+    content: '✨';
+    position: absolute;
+    font-size: 100px;
+    top: -20px;
+    right: -20px;
+    opacity: 0.1;
+    animation: float 3s ease-in-out infinite;
+}
+
+.success-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-lg);
+    animation: successPop var(--duration-slow) var(--spring);
+}
+
+@keyframes successPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+.complete-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+    background: linear-gradient(135deg, var(--success-color) 0%, #30D158 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.complete-subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+    word-break: break-word;
+    line-height: 1.5;
+}
+
+/* Platforms Section - Social Media Icons with Font Awesome style */
+.platforms-section {
+    margin-top: var(--space-2xl);
+    text-align: center;
+}
+
+.platforms-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--space-md);
+}
+
+.platform-item {
+    position: relative;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--card-bg);
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    transition: all var(--duration-normal) var(--ease-out-expo);
+    cursor: default;
+    overflow: hidden;
+}
+
+.platform-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left var(--duration-slow) ease;
+}
+
+.platform-item:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+.platform-item:hover::before {
+    left: 100%;
+}
+
+.platform-icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+/* Platform-specific colors */
+.platform-item[data-platform="youtube"] { --accent: #FF0000; }
+.platform-item[data-platform="tiktok"] { --accent: #000000; }
+.platform-item[data-platform="instagram"] { --accent: #E1306C; }
+.platform-item[data-platform="snapchat"] { --accent: #FFFC00; }
+.platform-item[data-platform="twitter"] { --accent: #1DA1F2; }
+.platform-item[data-platform="facebook"] { --accent: #1877F2; }
+.platform-item[data-platform="vimeo"] { --accent: #1AB7EA; }
+.platform-item[data-platform="reddit"] { --accent: #FF4500; }
+
+.platform-item:hover .platform-icon {
+    color: var(--accent);
+    animation: iconBounce var(--duration-normal) var(--spring);
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Footer - Minimal clean design */
+.footer {
+    text-align: center;
+    padding: var(--space-2xl) var(--space-lg);
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    margin-top: var(--space-2xl);
+}
+
+.footer-content {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.footer-brand {
+    display: none;
+}
+
+.footer-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-sm);
+}
+
+.footer-tagline {
+    display: none;
+}
+
+.footer-credits {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-sm);
+}
+
+.footer-copyright {
+    font-size: 12px;
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+/* Toast - Enhanced with slide-in animation */
+.toast {
+    position: fixed;
+    bottom: var(--space-lg);
+    left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    color: white;
+    padding: var(--space-md) var(--space-lg);
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: var(--shadow-xl);
+    z-index: 1000;
+    transition: transform var(--duration-normal) var(--spring);
+    max-width: 90%;
+    text-align: center;
+}
+
+.toast:not(.hidden) {
+    transform: translateX(-50%) translateY(0);
+    animation: toastPulse var(--duration-fast) ease;
+}
+
+@keyframes toastPulse {
+    0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+    50% { transform: translateX(-50%) translateY(-4px) scale(1.02); }
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* Animations - 12 Principles of UI Motion Applied */
+
+/* 1. Easing - Natural motion curves */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 2. Offset & Delay - Staggered animations */
+@keyframes slideInStagger {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 3. Parenting - Connected motion */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 4. Transformation - 3D depth */
+@keyframes flipIn {
+    from {
+        opacity: 0;
+        transform: perspective(400px) rotateY(-90deg);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(400px) rotateY(0deg);
+    }
+}
+
+/* 5. Value Change - Smooth transitions */
+@keyframes dash {
+    0% {
+        stroke-dashoffset: 126;
+    }
+    50% {
+        stroke-dashoffset: 31.5;
+    }
+    100% {
+        stroke-dashoffset: 126;
+    }
+}
+
+/* 6. Masking - Reveal animations */
+@keyframes slideReveal {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* 7. Overlay - Layer transitions */
+@keyframes overlayFade {
+    from {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+    to {
+        opacity: 1;
+        backdrop-filter: blur(10px);
+    }
+}
+
+/* 8. Cloning - Duplicate elements */
+@keyframes scaleIn {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 9. Obscuration - Depth of field */
+@keyframes blurIn {
+    from {
+        filter: blur(10px);
+        opacity: 0;
+    }
+    to {
+        filter: blur(0px);
+        opacity: 1;
+    }
+}
+
+/* 10. Parallax - Depth perception */
+@keyframes parallaxFloat {
+    0%, 100% {
+        transform: translateY(0px) translateZ(0);
+    }
+    50% {
+        transform: translateY(-10px) translateZ(20px);
+    }
+}
+
+/* 11. Dimensionality - 3D space */
+@keyframes rotate3D {
+    from {
+        transform: perspective(600px) rotateX(-10deg) rotateY(-10deg);
+    }
+    to {
+        transform: perspective(600px) rotateX(0deg) rotateY(0deg);
+    }
+}
+
+/* 12. Dolly & Zoom - Camera movement */
+@keyframes zoomPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Specialized Animations */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(0.95);
+    }
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* Elastic bounce - Spring physics */
+@keyframes elasticBounce {
+    0% {
+        transform: scale(0.8);
+    }
+    40% {
+        transform: scale(1.1);
+    }
+    60% {
+        transform: scale(0.95);
+    }
+    80% {
+        transform: scale(1.02);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive Design - Mobile-first approach */
+@media (max-width: 640px) {
+    .title {
+        font-size: clamp(24px, 7vw, 28px);
+    }
+    
+    .subtitle {
+        font-size: 15px;
+    }
+    
+    .quality-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .platforms-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .header-content {
+        padding: var(--space-sm) var(--space-md);
+    }
+    
+    .creator-badge {
+        font-size: 10px;
+        padding: 3px 8px;
+    }
+    
+    .main-content {
+        padding: var(--space-lg) var(--space-md);
+    }
+}
+
+@media (min-width: 641px) {
+    .main-content {
+        padding: var(--space-2xl) var(--space-lg);
+    }
+    
+    .welcome-section {
+        padding-top: var(--space-lg);
+    }
+    
+    .platforms-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .platforms-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .quality-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .url-input,
+    .quality-btn,
+    .platform-item {
+        border-width: 3px;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Dark mode preparation (future enhancement) */
+@media (prefers-color-scheme: dark) {
+    /* Variables for dark mode will go here */
+}
+
+/* iOS-specific styles - Optimized for Apple devices */
+@supports (-webkit-touch-callout: none) {
+    body {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    input,
+    textarea {
+        -webkit-user-select: text;
+        user-select: text;
+    }
+    
+    .primary-btn,
+    .download-btn,
+    .secondary-btn,
+    .quality-btn,
+    .platform-item {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+    }
+    
+    /* iOS Safari bottom bar accommodation */
+    .footer {
+        padding-bottom: calc(var(--space-2xl) + env(safe-area-inset-bottom));
+    }
+    
+    .toast {
+        bottom: calc(var(--space-lg) + env(safe-area-inset-bottom));
+    }
+}
+
+/* Hover effects only on devices that support it */
+@media (hover: hover) and (pointer: fine) {
+    .platform-item:hover,
+    .quality-btn:hover,
+    .video-card:hover {
+        /* Hover styles already defined above */
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .primary-btn,
+    .download-btn,
+    .quality-btn {
+        min-height: 48px; /* Larger touch targets */
+    }
+    
+    .paste-btn {
+        width: 44px;
+        height: 44px;
+    }
+}
