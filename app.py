@@ -16,6 +16,7 @@ import yt_dlp
 import threading
 import uuid
 import time
+from snapchat_handler import SnapchatDownloader
 
 # Set UTF-8 encoding for Windows console
 if sys.platform == 'win32':
@@ -28,6 +29,9 @@ CORS(app)
 
 DOWNLOAD_FOLDER = Path("downloads")
 DOWNLOAD_FOLDER.mkdir(exist_ok=True)
+
+# Initialize Snapchat handler
+snapchat_downloader = SnapchatDownloader()
 
 # Store download progress
 download_progress = {}
@@ -263,6 +267,40 @@ def get_info():
     
     if not url:
         return jsonify({'success': False, 'error': 'No URL provided'})
+    
+    # Check if it's Snapchat content
+    if 'snapchat' in url.lower() or '@' in url or (url and not url.startswith('http')):
+        snap_result = snapchat_downloader.download(url)
+        
+        if snap_result.get('success'):
+            if snap_result.get('use_ytdlp'):
+                # It's a Spotlight, use regular yt-dlp
+                info = DownloadManager.get_video_info(snap_result['url'])
+                return jsonify(info)
+            elif snap_result.get('stories'):
+                # Multiple stories found
+                return jsonify({
+                    'success': True,
+                    'type': 'snapchat_stories',
+                    'username': snap_result.get('username'),
+                    'stories': snap_result['stories'],
+                    'platform': 'Snapchat',
+                    'title': f"Stories from {snap_result.get('username')}",
+                    'count': len(snap_result['stories'])
+                })
+            elif snap_result.get('url'):
+                # Single story
+                return jsonify({
+                    'success': True,
+                    'type': 'snapchat_story',
+                    'url': snap_result['url'],
+                    'title': snap_result.get('title', 'Snapchat Story'),
+                    'thumbnail': snap_result.get('thumbnail', ''),
+                    'platform': 'Snapchat',
+                    'formats_available': [{'quality': 'Best', 'type': 'video', 'available': True}]
+                })
+        else:
+            return jsonify(snap_result)
     
     info = DownloadManager.get_video_info(url)
     return jsonify(info)
