@@ -9,6 +9,7 @@ Version: 1.0.1
 import os
 import sys
 import json
+import shutil
 from pathlib import Path
 from flask import Flask, render_template, request, jsonify, send_file
 from flask_cors import CORS
@@ -29,6 +30,20 @@ CORS(app)
 
 DOWNLOAD_FOLDER = Path("downloads")
 DOWNLOAD_FOLDER.mkdir(exist_ok=True)
+
+# Check for ffmpeg at startup
+print("[DEBUG] Checking for ffmpeg...", flush=True)
+ffmpeg_path = shutil.which('ffmpeg')
+if ffmpeg_path:
+    print(f"[DEBUG] ffmpeg found at: {ffmpeg_path}", flush=True)
+else:
+    print("[WARNING] ffmpeg not found in PATH!", flush=True)
+
+ffprobe_path = shutil.which('ffprobe')
+if ffprobe_path:
+    print(f"[DEBUG] ffprobe found at: {ffprobe_path}", flush=True)
+else:
+    print("[WARNING] ffprobe not found in PATH!", flush=True)
 
 # Initialize Snapchat handler
 snapchat_downloader = SnapchatDownloader()
@@ -178,6 +193,16 @@ class DownloadManager:
                     'prefer_ffmpeg': True,
                     'keepvideo': False,
                 }
+                
+                # Set ffmpeg location if found
+                ffmpeg_path = shutil.which('ffmpeg')
+                if ffmpeg_path:
+                    # Get the directory containing ffmpeg
+                    ffmpeg_dir = str(Path(ffmpeg_path).parent)
+                    print(f"[DEBUG] Setting ffmpeg_location to: {ffmpeg_dir}", flush=True)
+                    ydl_opts['ffmpeg_location'] = ffmpeg_dir
+                else:
+                    print("[WARNING] ffmpeg not found, conversion may fail", flush=True)
             else:
                 # Parse quality - handle "Best", "best", or numeric values like "720p"
                 quality_lower = str(quality).lower()

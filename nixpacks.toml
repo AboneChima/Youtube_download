@@ -1,5 +1,8 @@
 [phases.setup]
-nixPkgs = ["python310", "ffmpeg-full", "pip"]
+nixPkgs = ["python311", "ffmpeg-full"]
+
+[phases.install]
+cmds = ["pip install -r requirements.txt"]
 
 [start]
 cmd = "gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 0 --access-logfile - --error-logfile - --log-level debug"
