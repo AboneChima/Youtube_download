@@ -259,6 +259,11 @@ def index():
     """Serve the main page"""
     return render_template('index.html')
 
+@app.route('/health')
+def health():
+    """Health check endpoint for Railway"""
+    return jsonify({'status': 'ok', 'message': 'Server is running'}), 200
+
 @app.route('/snapchat')
 def snapchat():
     """Serve the Snapchat download page"""
