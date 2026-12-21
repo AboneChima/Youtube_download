@@ -261,13 +261,8 @@ class VideoDownloader {
         btn.className = 'quality-btn';
         if (isSelected) btn.classList.add('selected');
         
-        // Format display text
-        let displayText = quality;
-        if (type === 'audio') {
-            displayText = '🎵 ' + quality;
-        }
-        
-        btn.textContent = displayText;
+        // Simple text display - no emoji
+        btn.textContent = quality;
         btn.dataset.quality = quality;
         btn.dataset.type = type;
         
