@@ -166,12 +166,14 @@ class DownloadManager:
                     'postprocessors': [{
                         'key': 'FFmpegExtractAudio',
                         'preferredcodec': 'mp3',
-                        'preferredquality': '192',
+                        'preferredquality': '128',  # Lower quality = faster conversion
                     }],
                     'progress_hooks': [progress_hook],
                     'quiet': True,
                     'no_warnings': True,
                     'no_color': True,
+                    'prefer_ffmpeg': True,
+                    'keepvideo': False,
                 }
             else:
                 # Parse quality - handle "Best", "best", or numeric values like "720p"
