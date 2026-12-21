@@ -274,6 +274,14 @@ class VideoDownloader {
         if (isSelected) {
             this.currentQuality = quality;
             this.currentFormatType = type;
+            
+            // Set initial button text
+            const downloadBtnText = this.downloadBtn.querySelector('.btn-text');
+            if (type === 'audio') {
+                downloadBtnText.textContent = 'Download Audio';
+            } else {
+                downloadBtnText.textContent = 'Download Video';
+            }
         }
         
         btn.addEventListener('click', () => {
@@ -281,6 +289,14 @@ class VideoDownloader {
             btn.classList.add('selected');
             this.currentQuality = btn.dataset.quality;
             this.currentFormatType = btn.dataset.type;
+            
+            // Update download button text based on selection
+            const downloadBtnText = this.downloadBtn.querySelector('.btn-text');
+            if (btn.dataset.type === 'audio') {
+                downloadBtnText.textContent = 'Download Audio';
+            } else {
+                downloadBtnText.textContent = 'Download Video';
+            }
         });
         
         return btn;
