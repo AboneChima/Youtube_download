@@ -2,4 +2,4 @@
 nixPkgs = ["python310", "ffmpeg-full", "pip"]
 
 [start]
-cmd = "python app.py"
+cmd = "gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 0 --access-logfile - --error-logfile - --log-level debug"
