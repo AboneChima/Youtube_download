@@ -353,6 +353,8 @@ class VideoDownloader {
                 const response = await fetch(`/api/progress/${this.downloadId}`);
                 const data = await response.json();
                 
+                console.log('Progress status:', data.status, 'Progress:', data.progress);
+                
                 if (data.status === 'downloading' || data.status === 'processing') {
                     // Update progress UI
                     const progress = data.progress || 0;
@@ -366,16 +368,25 @@ class VideoDownloader {
                     }
                     
                     setTimeout(checkProgress, 500);
-                } else if (data.status === 'completed') {
+                } else if (data.status === 'completed' || data.status === 'complete') {
+                    console.log('Download completed!', data.filename);
                     this.completeFilename.textContent = data.filename;
                     this.saveFileBtn.dataset.filename = data.filename;
                     this.showSection('complete');
                 } else if (data.status === 'error') {
                     this.showToast(`Download failed: ${data.error}`);
                     this.reset();
+                } else if (data.status === 'not_found') {
+                    console.error('Download ID not found');
+                    this.showToast('Download session expired');
+                    this.reset();
+                } else {
+                    console.log('Unknown status:', data.status);
+                    setTimeout(checkProgress, 1000);
                 }
             } catch (error) {
                 console.error('Error tracking progress:', error);
+                setTimeout(checkProgress, 1000);
             }
         };
         
