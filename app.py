@@ -125,6 +125,8 @@ class DownloadManager:
     def download_video(url, quality='best', format_type='video', download_id=None):
         """Download video with progress tracking"""
         try:
+            print(f"[DEBUG] Starting download - ID: {download_id}, URL: {url}, Quality: {quality}, Type: {format_type}", flush=True)
+            
             if download_id:
                 download_progress[download_id] = {
                     'status': 'downloading',
@@ -132,6 +134,7 @@ class DownloadManager:
                     'speed': 'N/A',
                     'eta': 'N/A'
                 }
+                print(f"[DEBUG] Initialized progress dict for {download_id}", flush=True)
             
             def progress_hook(d):
                 if download_id and d['status'] == 'downloading':
@@ -245,14 +248,17 @@ class DownloadManager:
                 }
                 
         except Exception as e:
+            error_msg = str(e)
+            print(f"[ERROR] Download failed for ID {download_id}: {error_msg}", flush=True)
             if download_id:
                 download_progress[download_id] = {
                     'status': 'error',
-                    'error': str(e)
+                    'error': error_msg,
+                    'progress': 0
                 }
             return {
                 'success': False,
-                'error': str(e)
+                'error': error_msg
             }
 
 
