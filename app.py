@@ -239,38 +239,57 @@ class DownloadManager:
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                 info = ydl.extract_info(url, download=True)
                 
-                # Find the downloaded file
+                # Find the downloaded file - check what was actually saved
+                downloaded_file = None
+                title = info['title']
+                
+                # For audio, yt-dlp creates .mp3 after conversion
                 if format_type == 'audio':
-                    filename = f"{info['title']}.mp3"
-                else:
-                    filename = f"{info['title']}.mp4"
-                
-                filepath = DOWNLOAD_FOLDER / filename
-                
-                # Ensure file exists
-                if not filepath.exists():
-                    # Try to find the file with different extension
-                    for ext in ['.mp4', '.mkv', '.webm', '.m4a']:
-                        test_path = DOWNLOAD_FOLDER / f"{info['title']}{ext}"
+                    # Look for files that start with the title
+                    for file in DOWNLOAD_FOLDER.glob('*.mp3'):
+                        if file.stem.startswith(title[:20]) or title[:20] in file.stem:
+                            downloaded_file = file
+                            break
+                    
+                    # If not found, try exact match
+                    if not downloaded_file:
+                        test_path = DOWNLOAD_FOLDER / f"{title}.mp3"
                         if test_path.exists():
-                            filepath = test_path
-                            filename = f"{info['title']}{ext}"
+                            downloaded_file = test_path
+                else:
+                    # For video
+                    for ext in ['.mp4', '.mkv', '.webm']:
+                        test_path = DOWNLOAD_FOLDER / f"{title}{ext}"
+                        if test_path.exists():
+                            downloaded_file = test_path
                             break
                 
-                if download_id:
-                    download_progress[download_id] = {
-                        'status': 'completed',
-                        'progress': 100,
-                        'filename': filename,
-                        'filepath': str(filepath)
-                    }
+                # If still not found, get the most recent file
+                if not downloaded_file:
+                    files = list(DOWNLOAD_FOLDER.glob('*.*'))
+                    if files:
+                        downloaded_file = max(files, key=lambda x: x.stat().st_mtime)
                 
-                return {
-                    'success': True,
-                    'filename': filename,
-                    'filepath': str(filepath),
-                    'title': info['title']
-                }
+                if downloaded_file and downloaded_file.exists():
+                    filename = downloaded_file.name
+                    filepath = str(downloaded_file)
+                    
+                    if download_id:
+                        download_progress[download_id] = {
+                            'status': 'completed',
+                            'progress': 100,
+                            'filename': filename,
+                            'filepath': filepath
+                        }
+                    
+                    return {
+                        'success': True,
+                        'filename': filename,
+                        'filepath': filepath,
+                        'title': info['title']
+                    }
+                else:
+                    raise Exception("Downloaded file not found")
                 
         except Exception as e:
             error_msg = str(e)
@@ -399,12 +418,39 @@ def get_progress(download_id):
 @app.route('/api/download-file/<path:filename>')
 def download_file(filename):
     """Download the completed file"""
-    filepath = DOWNLOAD_FOLDER / filename
-    
-    if filepath.exists():
-        return send_file(filepath, as_attachment=True)
-    else:
-        return jsonify({'success': False, 'error': 'File not found'}), 404
+    try:
+        # Decode URL-encoded filename
+        from urllib.parse import unquote
+        decoded_filename = unquote(filename)
+        
+        print(f"[DEBUG] Requested filename: {decoded_filename}", flush=True)
+        
+        filepath = DOWNLOAD_FOLDER / decoded_filename
+        
+        # If exact match doesn't exist, try to find similar files
+        if not filepath.exists():
+            print(f"[DEBUG] Exact file not found, searching for similar files...", flush=True)
+            # Try to find files with similar names
+            for file in DOWNLOAD_FOLDER.glob('*.*'):
+                print(f"[DEBUG] Available file: {file.name}", flush=True)
+                if file.name == decoded_filename or decoded_filename in file.name:
+                    filepath = file
+                    print(f"[DEBUG] Found matching file: {file.name}", flush=True)
+                    break
+        
+        if filepath.exists():
+            print(f"[DEBUG] Sending file: {filepath}", flush=True)
+            return send_file(filepath, as_attachment=True)
+        else:
+            print(f"[ERROR] File not found: {filepath}", flush=True)
+            # List all files in download folder for debugging
+            print(f"[DEBUG] Files in download folder:", flush=True)
+            for file in DOWNLOAD_FOLDER.glob('*.*'):
+                print(f"  - {file.name}", flush=True)
+            return jsonify({'success': False, 'error': 'File not found'}), 404
+    except Exception as e:
+        print(f"[ERROR] Download file error: {e}", flush=True)
+        return jsonify({'success': False, 'error': str(e)}), 500
 
 @app.route('/manifest.json')
 def manifest():
