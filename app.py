@@ -331,11 +331,27 @@ def download():
     # Generate download ID
     download_id = str(uuid.uuid4())
     
+    # Initialize progress immediately
+    download_progress[download_id] = {
+        'status': 'starting',
+        'progress': 0,
+        'speed': 'N/A',
+        'eta': 'N/A'
+    }
+    
     # Start download in background thread
     def download_thread():
-        DownloadManager.download_video(url, quality, format_type, download_id)
+        try:
+            DownloadManager.download_video(url, quality, format_type, download_id)
+        except Exception as e:
+            print(f"Download thread error: {e}")
+            download_progress[download_id] = {
+                'status': 'error',
+                'error': str(e)
+            }
     
     thread = threading.Thread(target=download_thread)
+    thread.daemon = True
     thread.start()
     
     return jsonify({
