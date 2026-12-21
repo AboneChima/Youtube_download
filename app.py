@@ -393,12 +393,22 @@ def manifest():
     })
 
 if __name__ == '__main__':
+    import os
     print("=" * 60)
     print("Universal Video Downloader")
     print("=" * 60)
     # Get port from environment variable (Railway provides this)
-    port = int(os.getenv('PORT', 5000))
-    print(f"Server starting at http://0.0.0.0:{port}")
+    port = int(os.getenv('PORT', '5000'))
+    host = '0.0.0.0'
+    print(f"Starting server on {host}:{port}")
+    print(f"PORT env variable: {os.getenv('PORT', 'NOT SET')}")
     print("Press Ctrl+C to stop")
     print("=" * 60)
-    app.run(debug=False, host='0.0.0.0', port=port, threaded=True)
+    
+    # Start Flask app
+    try:
+        app.run(debug=False, host=host, port=port, threaded=True)
+    except Exception as e:
+        print(f"ERROR starting app: {e}")
+        import traceback
+        traceback.print_exc()
